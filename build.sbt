@@ -66,7 +66,6 @@ lazy val doi = crossProject(JSPlatform, JVMPlatform)
 		scalaJSUseMainModuleInitializer := true,
 		// Off by default since Scala.js 1.21 (and deprecated), but without it the production JS is three times larger
 		Compile / fullLinkJS / scalaJSLinkerConfig ~= (_.withClosureCompiler(true)),
-		Compile / fullOptJS / scalaJSLinkerConfig ~= (_.withClosureCompiler(true)),
 	)
 	.jvmSettings(
 		name := "doi-jvm",
