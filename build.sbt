@@ -63,7 +63,10 @@ lazy val doi = crossProject(JSPlatform, JVMPlatform)
 		libraryDependencies ++= Seq(
 			"com.lihaoyi"       %%% "scalatags" % "0.11.1",
 		),
-		scalaJSUseMainModuleInitializer := true
+		scalaJSUseMainModuleInitializer := true,
+		// Off by default since Scala.js 1.21 (and deprecated), but without it the production JS is three times larger
+		Compile / fullLinkJS / scalaJSLinkerConfig ~= (_.withClosureCompiler(true)),
+		Compile / fullOptJS / scalaJSLinkerConfig ~= (_.withClosureCompiler(true)),
 	)
 	.jvmSettings(
 		name := "doi-jvm",
@@ -77,6 +80,8 @@ lazy val doi = crossProject(JSPlatform, JVMPlatform)
 			"se.lu.nateko.cp"   %% "views-core"           % "0.8.7",
 			"se.lu.nateko.cp"   %% "cpauth-core"          % "0.10.1",
 		),
+		// views-core and cpauth-core still bring in Twirl 1, which has the same classes as Twirl 2
+		excludeDependencies += "com.typesafe.play" %% "twirl-api",
 		reStart / baseDirectory  := {
 			(reStart / baseDirectory).value.getParentFile
 		},
@@ -117,10 +122,10 @@ lazy val doiJvm = doi.jvm
 		},
 
 		watchSources ++= (doiJs / Compile / watchSources).value,
-		assembly / assembledMappings := {
+		assembly / fullClasspath += {
 			val finalJsFile = (doiJs / Compile / fullOptJS).value.data
-			(assembly / assembledMappings).value :+ sbtassembly.MappingSet(None, Vector(
-				(finalJsFile, finalJsFile.getName)
-			))
+			val finalJsDir = target.value / "assembly-js"
+			IO.copyFile(finalJsFile, finalJsDir / finalJsFile.getName)
+			Attributed.blank(finalJsDir)
 		}
 	)
