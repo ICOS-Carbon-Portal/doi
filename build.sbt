@@ -79,7 +79,8 @@ lazy val doi = crossProject(JSPlatform, JVMPlatform)
 			"se.lu.nateko.cp"   %% "views-core"           % "0.8.7",
 			"se.lu.nateko.cp"   %% "cpauth-core"          % "0.10.1",
 		),
-		// views-core and cpauth-core still bring in Twirl 1, which has the same classes as Twirl 2
+		// views-core and cpauth-core still bring in Twirl 1, which has the same classes as Twirl 2.
+		// Remove this when upgrading to cpauth-core 0.11.0 and views-core 0.9.0, which use Twirl 2.
 		excludeDependencies += "com.typesafe.play" %% "twirl-api",
 		reStart / baseDirectory  := {
 			(reStart / baseDirectory).value.getParentFile
