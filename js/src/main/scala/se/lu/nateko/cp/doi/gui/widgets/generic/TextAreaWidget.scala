@@ -7,6 +7,6 @@ class TextAreaWidget(init: String, protected val updateCb: String => Unit)(mods:
 
 	val element: html.TextArea = textarea(cls := "form-control")(mods)(init).render
 
-	element.onkeyup = (_: Event) => updateCb(element.value)
+	element.oninput = (_: Event) => updateCb(element.value)
 
 }
