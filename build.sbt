@@ -76,12 +76,9 @@ lazy val doi = crossProject(JSPlatform, JVMPlatform)
 			"com.typesafe.akka" %% "akka-slf4j"           % "2.6.19" cross CrossVersion.for3Use2_13,
 			"ch.qos.logback"     % "logback-classic"      % "1.1.3",
 			"com.sun.mail"       % "jakarta.mail"         % "1.6.7",
-			"se.lu.nateko.cp"   %% "views-core"           % "0.8.7",
-			"se.lu.nateko.cp"   %% "cpauth-core"          % "0.10.1",
+			"se.lu.nateko.cp"   %% "views-core"           % "0.9.0",
+			"se.lu.nateko.cp"   %% "cpauth-core"          % "0.11.0",
 		),
-		// views-core and cpauth-core still bring in Twirl 1, which has the same classes as Twirl 2.
-		// Remove this when upgrading to cpauth-core 0.11.0 and views-core 0.9.0, which use Twirl 2.
-		excludeDependencies += "com.typesafe.play" %% "twirl-api",
 		reStart / baseDirectory  := {
 			(reStart / baseDirectory).value.getParentFile
 		},
