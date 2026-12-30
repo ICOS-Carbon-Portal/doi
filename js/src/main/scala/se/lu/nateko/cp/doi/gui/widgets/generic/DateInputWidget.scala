@@ -9,7 +9,7 @@ class DateInputWidget(init: String, protected val updateCb: String => Unit, plac
 
 	def validate() = if (required) highlightError(element, if (element.value == "") Some("") else None)
 
-	element.onkeyup = (_: Event) =>  {
+	element.oninput = (_: Event) =>  {
 		validate()
 		updateCb(element.value)
 	}
